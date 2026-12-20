@@ -73,4 +73,4 @@ HTML5 · CSS3 · vanilla JavaScript · `localStorage`
 
 ## Team
 
-Sabiha· Shamima · Anika
+Sabiha · Shamima · Anika
