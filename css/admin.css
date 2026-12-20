@@ -1,0 +1,170 @@
+/* PlantAura admin dashboard (uses the shared .pa- classes from site.css too) */
+
+body {
+    margin: 0;
+    background: #f0f8f5;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: #333;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.ad-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #1b5e20;
+    color: #fff;
+    padding: 14px 5%;
+}
+
+.ad-bar h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.ad-bar .who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ad-bar a {
+    color: #c8e6c9;
+}
+
+.ad-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 50px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dashboard-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card .label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.dashboard-card .value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-top: 4px;
+}
+
+.dashboard-card.warn .value {
+    color: #c62828;
+}
+
+.ad-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.ad-tabs button {
+    border: 2px solid #2e7d32;
+    background: #fff;
+    color: #2e7d32;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font: 700 0.95rem 'Segoe UI', system-ui, Arial, sans-serif;
+    cursor: pointer;
+}
+
+.ad-tabs button[aria-selected="true"] {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.ad-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+.ad-form .pa-field {
+    margin-bottom: 0;
+}
+
+.ad-stock {
+    width: 80px;
+    padding: 6px 8px;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.tag.ok {
+    background: #c8e6c9;
+    color: #1b5e20;
+}
+
+.tag.bad {
+    background: #ffcdd2;
+    color: #b71c1c;
+}
+
+.tag.low {
+    background: #fff3cd;
+    color: #8a6d00;
+}
+
+.ad-msg-card {
+    border-left: 5px solid #66bb6a;
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ad-msg-card .meta {
+    color: #777;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.ad-msg-card p {
+    margin: 6px 0 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ad-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.ad-small {
+    font-size: 0.88rem;
+    color: #555;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Plant">
+  <rect width="400" height="300" fill="#e8f5e9"/>
+  <path d="M200 240 C200 190 200 160 200 120" stroke="#2e7d32" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200 170 C150 170 125 140 125 105 C165 105 200 130 200 170Z" fill="#43a047"/>
+  <path d="M200 140 C250 140 275 110 275 75 C235 75 200 100 200 140Z" fill="#66bb6a"/>
+  <path d="M160 240 h80 l-12 40 h-56z" fill="#a1664a"/>
+</svg>

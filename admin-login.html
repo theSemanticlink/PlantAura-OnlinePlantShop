@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | PlantAura – Online Plant Shop</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .admin-auth {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .auth-card {
+            background: #fff;
+            padding: 36px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        .auth-card h1 {
+            margin: 0 0 20px;
+            font-size: 1.8em;
+            color: #2e7d32;
+        }
+        
+        .auth-toggle {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        
+        .toggle-btn {
+            cursor: pointer;
+            font: 700 1rem "Segoe UI", sans-serif;
+            color: #388e3c;
+            background: none;
+            border: 0;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .toggle-btn[aria-selected="true"] {
+            background: #c8e6c9;
+        }
+        
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+        
+        .auth-form.active {
+            display: flex;
+        }
+        
+        .auth-form label {
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #444;
+        }
+        
+        .auth-form input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        
+        .auth-form button[type=submit] {
+            background: #2e7d32;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 8px;
+            font-size: 1em;
+        }
+        
+        .auth-form button[type=submit]:hover {
+            background: #1b5e20;
+        }
+        
+        .auth-form button[type=submit]:disabled {
+            background: #9e9e9e;
+        }
+        
+        .back {
+            display: block;
+            margin-top: 18px;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-auth">
+        <div class="auth-card">
+            <h1>🌿 Admin Panel</h1>
+
+            <p class="pa-notice" id="already" hidden style="text-align:left">You are already signed in. <a href="admin-dashboard.html">Open the dashboard →</a></p>
+
+            <div class="auth-toggle" role="tablist">
+                <button type="button" class="toggle-btn" id="tabIn" role="tab" aria-selected="true">Sign In</button>
+                <button type="button" class="toggle-btn" id="tabUp" role="tab" aria-selected="false">Sign Up</button>
+            </div>
+
+            <!-- Sign In -->
+            <form class="auth-form sign-in-form active" id="signIn" novalidate>
+                <label for="admin-login-username">Username or email</label>
+                <input type="text" id="admin-login-username" placeholder="Enter username" autocomplete="username" required>
+                <label for="admin-login-password">Password</label>
+                <input type="password" id="admin-login-password" placeholder="Enter password" autocomplete="current-password" required>
+                <button type="submit">Sign In</button>
+                <p class="pa-msg" id="login-msg" role="alert" style="text-align:center"></p>
+            </form>
+
+            <!-- Sign Up -->
+            <form class="auth-form sign-up-form" id="signUp" novalidate>
+                <label for="admin-register-username">Username</label>
+                <input type="text" id="admin-register-username" placeholder="Choose username" autocomplete="username" required>
+                <label for="admin-register-email">Email</label>
+                <input type="email" id="admin-register-email" placeholder="Enter email" autocomplete="email" required>
+                <label for="admin-register-password">Password</label>
+                <input type="password" id="admin-register-password" placeholder="At least 6 characters" autocomplete="new-password" required>
+                <button type="submit">Sign Up</button>
+                <p class="pa-msg" id="register-msg" role="alert" style="text-align:center"></p>
+            </form>
+
+            <a class="back" href="index.html">← Back to PlantAura</a>
+        </div>
+    </main>
+
+    <script src="js/site.js"></script>
+    <script>
+        (function() {
+            var $ = function(id) {
+                return document.getElementById(id);
+            };
+
+            function tab(signIn) {
+                $('signIn').classList.toggle('active', signIn);
+                $('signUp').classList.toggle('active', !signIn);
+                $('tabIn').setAttribute('aria-selected', signIn);
+                $('tabUp').setAttribute('aria-selected', !signIn);
+            }
+            $('tabIn').addEventListener('click', function() {
+                tab(true);
+            });
+            $('tabUp').addEventListener('click', function() {
+                tab(false);
+            });
+
+            function say(node, text, type) {
+                node.textContent = text;
+                node.className = 'pa-msg ' + (type || '');
+            }
+
+            if (PA.currentAdmin()) $('already').hidden = false;
+
+            $('signIn').addEventListener('submit', function(e) {
+                e.preventDefault();
+                var btn = e.target.querySelector('button[type=submit]');
+                btn.disabled = true;
+                PA.loginAdmin($('admin-login-username').value, $('admin-login-password').value).then(function(r) {
+                    if (!r.ok) {
+                        btn.disabled = false;
+                        return say($('login-msg'), '❌ ' + r.error, 'error');
+                    }
+                    say($('login-msg'), '✅ Login successful! Redirecting…', 'ok');
+                    setTimeout(function() {
+                        location.href = 'admin-dashboard.html';
+                    }, 700);
+                });
+            });
+
+            $('signUp').addEventListener('submit', function(e) {
+                e.preventDefault();
+                PA.registerAdmin({
+                    username: $('admin-register-username').value,
+                    email: $('admin-register-email').value,
+                    password: $('admin-register-password').value
+                }).then(function(r) {
+                    if (!r.ok) return say($('register-msg'), '⚠️ ' + r.error, 'error');
+                    e.target.reset();
+                    say($('register-msg'), '', '');
+                    tab(true);
+                    say($('login-msg'), '✅ Registration successful! You can sign in now.', 'ok');
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,458 @@
+/* =========================================================
+   PlantAura - shared styles (header, footer, toast, tables)
+   Everything here is prefixed with .pa- so it never clashes
+   with the page-specific styles.
+   ========================================================= */
+
+:root {
+    --pa-green: #2e7d32;
+    --pa-green-dark: #1b5e20;
+    --pa-green-mid: #3a9943;
+    --pa-green-light: #d6f5d6;
+    --pa-bg: #f9f9f9;
+    --pa-text: #333;
+    --pa-danger: #c62828;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Aura.css reserved room for a fixed header; ours is sticky instead. */
+body {
+    padding-top: 0;
+}
+
+.pa-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.pa-skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--pa-green);
+    color: #fff;
+    padding: 8px 14px;
+    z-index: 3000;
+    border-radius: 0 0 8px 0;
+}
+
+.pa-skip:focus {
+    left: 0;
+}
+
+
+/* ---------- Top bar ---------- */
+
+.pa-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--pa-green-light);
+    color: var(--pa-green-mid);
+    padding: 8px 5%;
+    font: 500 0.9rem 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+.pa-topbar a {
+    color: var(--pa-green-mid);
+    text-decoration: none;
+    margin-left: 12px;
+}
+
+.pa-topbar a:hover {
+    color: var(--pa-green);
+    text-decoration: underline;
+}
+
+.pa-topbar strong {
+    font-weight: 700;
+}
+
+
+/* ---------- Main header / nav ---------- */
+
+.pa-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--pa-green-light);
+    padding: 10px 5%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+.pa-brand {
+    color: var(--pa-green-mid);
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pa-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 6px;
+}
+
+.pa-nav a,
+.pa-nav button {
+    width: auto;
+    margin: 0;
+    color: var(--pa-green-mid);
+    background: none;
+    border: 0;
+    font: 600 1rem 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.pa-nav a:hover,
+.pa-nav button:hover {
+    background: rgba(58, 153, 67, 0.15);
+    color: var(--pa-green);
+}
+
+.pa-nav a.active {
+    background: var(--pa-green);
+    color: #fff;
+}
+
+.pa-badge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: var(--pa-danger);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.pa-badge[hidden] {
+    display: none;
+}
+
+.pa-user {
+    color: var(--pa-green);
+    font-weight: 600;
+    padding: 8px 6px;
+}
+
+.pa-menu-btn {
+    display: none;
+    background: var(--pa-green);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 8px 12px;
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+@media (max-width: 860px) {
+    .pa-menu-btn {
+        display: block;
+    }
+    .pa-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--pa-green-light);
+        padding: 10px 5% 16px;
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.12);
+    }
+    .pa-nav.open {
+        display: flex;
+    }
+    .pa-nav a,
+    .pa-nav button {
+        text-align: left;
+        border-radius: 8px;
+    }
+}
+
+
+/* ---------- Footer ---------- */
+
+.pa-footer {
+    background: var(--pa-green-dark);
+    color: #e8f5e9;
+    text-align: center;
+    padding: 22px 5%;
+    font: 400 0.95rem/1.7 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+.pa-footer a {
+    color: #c8e6c9;
+    margin: 0 8px;
+}
+
+.pa-footer a:hover {
+    color: #fff;
+}
+
+
+/* ---------- Toast ---------- */
+
+.pa-toast-wrap {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: calc(100vw - 32px);
+}
+
+.pa-toast {
+    background: #263238;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    font: 500 0.95rem 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    animation: pa-pop 0.25s ease;
+}
+
+.pa-toast a {
+    color: #a5d6a7;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+.pa-toast.error {
+    background: var(--pa-danger);
+}
+
+.pa-toast.ok {
+    background: var(--pa-green);
+}
+
+@keyframes pa-pop {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ---------- Buttons ---------- */
+
+.pa-btn {
+    display: inline-block;
+    background: var(--pa-green);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font: 600 1rem 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pa-btn:hover {
+    background: var(--pa-green-dark);
+}
+
+.pa-btn.secondary {
+    background: #fff;
+    color: var(--pa-green);
+    border: 2px solid var(--pa-green);
+}
+
+.pa-btn.secondary:hover {
+    background: #e8f5e9;
+}
+
+.pa-btn.danger {
+    background: var(--pa-danger);
+}
+
+.pa-btn.small {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+}
+
+.pa-btn:disabled {
+    background: #9e9e9e;
+    cursor: not-allowed;
+}
+
+
+/* ---------- Page wrapper + tables (cart, wishlist, admin) ---------- */
+
+.pa-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 16px 50px;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: var(--pa-text);
+}
+
+.pa-page h1,
+.pa-page h2 {
+    color: var(--pa-green);
+}
+
+.pa-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    padding: 22px;
+    margin-bottom: 26px;
+}
+
+.pa-table-wrap {
+    overflow-x: auto;
+}
+
+.pa-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.pa-table th,
+.pa-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.pa-table th {
+    background: var(--pa-green);
+    color: #fff;
+    white-space: nowrap;
+}
+
+.pa-table tfoot td {
+    font-weight: 700;
+    background: #f1f8e9;
+}
+
+.pa-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.pa-qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pa-qty button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--pa-green);
+    background: #fff;
+    color: var(--pa-green);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pa-qty button:hover {
+    background: #e8f5e9;
+}
+
+.pa-empty {
+    text-align: center;
+    color: #777;
+    padding: 24px 10px;
+}
+
+.pa-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.pa-notice {
+    background: #fff8e1;
+    border-left: 5px solid #ffb300;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.pa-field {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.pa-field input,
+.pa-field select,
+.pa-field textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid #bdbdbd;
+    border-radius: 8px;
+    font: 400 1rem 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+.pa-field input:focus,
+.pa-field select:focus,
+.pa-field textarea:focus {
+    outline: 2px solid var(--pa-green-mid);
+    border-color: var(--pa-green-mid);
+}
+
+.pa-msg {
+    min-height: 1.4em;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.pa-msg.ok {
+    color: var(--pa-green);
+}
+
+.pa-msg.error {
+    color: var(--pa-danger);
+}

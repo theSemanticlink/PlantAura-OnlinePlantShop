@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | PlantAura – Online Plant Shop</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="ad-bar">
+        <h1>🌿 Admin Dashboard</h1>
+        <div class="who">
+            <span id="adminName"></span>
+            <a href="index.html">View site</a>
+            <button type="button" class="pa-btn small secondary" id="adminLogout">Logout</button>
+        </div>
+    </div>
+
+    <main class="ad-wrap" id="dash" hidden>
+
+        <!-- quick numbers -->
+        <section class="dashboard-grid" aria-label="Summary">
+            <div class="dashboard-card">
+                <div class="label">📦 Orders</div>
+                <div class="value" id="statOrders">0</div>
+            </div>
+            <div class="dashboard-card">
+                <div class="label">💰 Total sales</div>
+                <div class="value" id="statSales">৳0</div>
+            </div>
+            <div class="dashboard-card">
+                <div class="label">👥 Customers</div>
+                <div class="value" id="statUsers">0</div>
+            </div>
+            <div class="dashboard-card" id="statLowCard">
+                <div class="label">🔔 Low stock</div>
+                <div class="value" id="statLow">0</div>
+            </div>
+        </section>
+
+        <div class="ad-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="plants" aria-selected="true">🌱 Plants</button>
+            <button type="button" role="tab" data-tab="orders" aria-selected="false">📦 Orders</button>
+            <button type="button" role="tab" data-tab="users" aria-selected="false">👥 Users</button>
+            <button type="button" role="tab" data-tab="messages" aria-selected="false">✉️ Messages</button>
+            <button type="button" role="tab" data-tab="reports" aria-selected="false">📊 Reports</button>
+        </div>
+
+        <!-- Plants -->
+        <section class="pa-card" id="tab-plants">
+            <h2 id="plantFormTitle">🌱 Add a plant</h2>
+            <p class="ad-small">Plants added here appear in the shop under “New Arrivals”, with stock tracking.</p>
+            <form class="ad-form" id="plantForm" novalidate>
+                <label class="pa-field">Name<input type="text" id="plantName" maxlength="60" required></label>
+                <label class="pa-field">Category<input type="text" id="plantCategory" maxlength="40" placeholder="e.g. Indoor"></label>
+                <label class="pa-field">Price (৳)<input type="number" id="plantPrice" min="0" step="1" required></label>
+                <label class="pa-field">Stock<input type="number" id="plantStock" min="0" step="1" value="10" required></label>
+                <div>
+                    <button type="submit" class="pa-btn" id="plantSubmit">Add plant</button>
+                    <button type="button" class="pa-btn secondary" id="plantCancel" hidden>Cancel</button>
+                </div>
+            </form>
+            <p class="pa-msg" id="plantMsg" role="alert"></p>
+            <div id="plantTable"></div>
+        </section>
+
+        <!-- Orders -->
+        <section class="pa-card" id="tab-orders" hidden>
+            <h2>📦 Orders</h2>
+            <div id="orderTable"></div>
+        </section>
+
+        <!-- Users -->
+        <section class="pa-card" id="tab-users" hidden>
+            <h2>👥 Customers</h2>
+            <div id="userTable"></div>
+        </section>
+
+        <!-- Messages -->
+        <section class="pa-card" id="tab-messages" hidden>
+            <h2>✉️ Contact messages</h2>
+            <div id="messageList"></div>
+        </section>
+
+        <!-- Reports -->
+        <section class="pa-card" id="tab-reports" hidden>
+            <h2>📊 Reports</h2>
+            <div id="reportBox"></div>
+        </section>
+    </main>
+
+    <script src="js/site.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

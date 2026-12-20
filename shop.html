@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | PlantAura – Online Plant Shop</title>
+    <meta name="description" content="Browse indoor plants, orchids, succulents, palms, fruit trees, herbs, pots and gardening tools at PlantAura.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f8f5;
+            color: #333;
+        }
+        
+        h2 {
+            text-align: center;
+            margin: 30px 0 20px;
+            color: #2e7d32;
+        }
+        
+        .plant-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        .plant-item {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            width: 250px;
+            text-align: center;
+        }
+        
+        .plant-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .plant-item h3 {
+            margin: 10px 0 5px;
+            color: #388e3c;
+        }
+        
+        .plant-item p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .plant-item button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .plant-item button:hover {
+            background: #1b5e20;
+        }
+        
+        .category-nav {
+            background: #2e7d32;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .category-nav a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        [hidden] {
+            display: none !important;
+        }
+        
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+        
+        .shop-hero {
+            text-align: center;
+            padding: 28px 16px 8px;
+        }
+        
+        .shop-hero h1 {
+            margin: 0 0 6px;
+            color: #2e7d32;
+        }
+        
+        .shop-hero p {
+            margin: 0 0 16px;
+            color: #555;
+        }
+        
+        .shop-search {
+            max-width: 460px;
+            margin: 0 auto;
+        }
+        
+        .shop-search input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 2px solid #a5d6a7;
+            border-radius: 999px;
+            box-sizing: border-box;
+        }
+        
+        .shop-search input:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+        
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 6px;
+            margin-top: 18px;
+        }
+        
+        .category-nav a {
+            margin: 0;
+            padding: 4px 10px;
+        }
+        
+        #noResults {
+            text-align: center;
+            color: #666;
+            padding: 40px 16px;
+            font-size: 1.1rem;
+        }
+        
+        .plant-item .stock {
+            font-weight: 700;
+            color: #2e7d32;
+        }
+        
+        .plant-item .stock.out {
+            color: #c62828;
+        }
+    </style>
+</head>
+
+<body data-page="shop">
+
+    <div id="site-header"></div>
+
+    <div class="shop-hero">
+        <h1>🌿 PlantAura Shop</h1>
+        <p>Plants, pots and tools for every corner of your home.</p>
+        <div class="shop-search">
+            <label class="pa-sr-only" for="shopSearch">Search the shop</label>
+            <input type="search" id="shopSearch" placeholder="🔍 Search plants, pots, tools…" autocomplete="off">
+        </div>
+    </div>
+
+    <nav class="category-nav" aria-label="Shop categories">
+        <a href="#new-arrivals" id="newArrivalsLink" hidden>🆕 New</a>
+        <a href="#indoor">Indoor</a>
+        <a href="#orchids">Orchids</a>
+        <a href="#flowering">Flowering</a>
+        <a href="#succulents">Succulents</a>
+        <a href="#palms">Palms</a>
+        <a href="#medicinal">Medicinal</a>
+        <a href="#fruits">Fruits</a>
+        <a href="#vegetables">Vegetables</a>
+        <a href="#herbalplant">Herbal/Spice</a>
+        <a href="#aquatic">Aquatic</a>
+        <a href="#trees">Trees</a>
+        <a href="#cactus">Cactus</a>
+        <a href="#instruments">Instruments</a>
+        <a href="#pots">Pots</a>
+    </nav>
+
+    <!-- ================= New arrivals (plants added from the Admin Dashboard) ================= -->
+    <section id="new-arrivals" hidden>
+        <h2>🆕 New Arrivals</h2>
+        <div class="plant-grid" id="newArrivalsGrid"></div>
+    </section>
+
+    <!-- ================= Indoor Plants/Air Purifying Plants ================= -->
+    <section id="indoor">
+        <h2>🏡 Indoor Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="money plant lucky plant, small pot">
+                <img src="images/moneyplant.jpg" alt="Money Plant" loading="lazy" decoding="async">
+                <h3>Money Plant</h3>
+                <p>Lucky Plant, Small Pot</p>
+                <p class="plant-price"><del>৳200</del> <strong>৳160</strong></p>
+                <button type="button" data-action="wish" data-name="Money Plant" data-price="160" data-img="images/moneyplant.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Money Plant" data-price="160" data-img="images/moneyplant.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="snake plant medium pot, bright light">
+                <img src="images/snakeplant.jpg" alt="Snake Plant" loading="lazy" decoding="async">
+                <h3>Snake Plant</h3>
+                <p>Medium Pot, Bright Light</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳200</strong></p>
+                <button type="button" data-action="wish" data-name="Snake Plant" data-price="200" data-img="images/snakeplant.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Snake Plant" data-price="200" data-img="images/snakeplant.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="spider plant small, easy care">
+                <img src="images/spiderplant.jpg" alt="Spider Plant" loading="lazy" decoding="async">
+                <h3>Spider Plant</h3>
+                <p>Small, Easy Care</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Spider Plant" data-price="250" data-img="images/spiderplant.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Spider Plant" data-price="250" data-img="images/spiderplant.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-grid">
+                <div class="plant-item" data-search="zz plant elegant indoor palm, purifies air and adds greenery.">
+                <img src="images/ZZplant.jpg" alt="ZZ Plant" loading="lazy" decoding="async">
+                <h3>ZZ Plant</h3>
+                <p>Elegant indoor palm, purifies air and adds greenery.</p>
+                <p class="plant-price"><del>৳600</del> <strong>৳570</strong></p>
+                <button type="button" data-action="wish" data-name="ZZ Plant" data-price="570" data-img="images/ZZplant.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="ZZ Plant" data-price="570" data-img="images/ZZplant.jpg">Add to Cart</button>
+            </div>
+            </div>
+    </section>
+
+    <!-- ================= Flowering Plants ================= -->
+    <section id="flowering">
+        <h2>🌸 Flowering Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="rose the king of flowers, symbol of love and beauty.">
+                <img src="images/rose.jpg" alt="Rose" loading="lazy" decoding="async">
+                <h3>Rose</h3>
+                <p>The king of flowers, symbol of love and beauty.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳400</strong></p>
+                <button type="button" data-action="wish" data-name="Rose" data-price="400" data-img="images/rose.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Rose" data-price="400" data-img="images/rose.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="marigold bright yellow-orange flowers, easy to grow.">
+                <img src="images/marigold.jpg" alt="Marigold" loading="lazy" decoding="async">
+                <h3>Marigold</h3>
+                <p>Bright yellow-orange flowers, easy to grow.</p>
+                <p class="plant-price"><del>৳350</del> <strong>৳300</strong></p>
+                <button type="button" data-action="wish" data-name="Marigold" data-price="300" data-img="images/marigold.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Marigold" data-price="300" data-img="images/marigold.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="lily popular for its beauty, attracted worldwide.">
+                <img src="images/Lily.jpg" alt="Lily" loading="lazy" decoding="async">
+                <h3>Lily</h3>
+                <p>Popular for its beauty, Attracted worldwide.</p>
+                <p class="plant-price"><del>৳600</del> <strong>৳550</strong></p>
+                <button type="button" data-action="wish" data-name="Lily" data-price="550" data-img="images/Lily.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Lily" data-price="550" data-img="images/Lily.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="jasmine most famous for its sweet fragrance, loved worldwide.">
+                <img src="images/jasmine.jpg" alt="Jasmine" loading="lazy" decoding="async">
+                <h3>Jasmine</h3>
+                <p>Most famous for its sweet fragrance, loved worldwide.</p>
+                <p class="plant-price"><del>৳400</del> <strong>৳350</strong></p>
+                <button type="button" data-action="wish" data-name="Jasmine" data-price="350" data-img="images/jasmine.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Jasmine" data-price="350" data-img="images/jasmine.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Orchids ================= -->
+    <section id="orchids">
+        <h2>🌸 Orchids</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="dendrobium colorful blooms, medium pot">
+                <img src="images/dendrobium.jpg" alt="Dendrobium" loading="lazy" decoding="async">
+                <h3>Dendrobium</h3>
+                <p>Colorful Blooms, Medium Pot</p>
+                <p class="plant-price"><del>৳1000</del> <strong>৳960</strong></p>
+                <button type="button" data-action="wish" data-name="Dendrobium" data-price="960" data-img="images/dendrobium.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Dendrobium" data-price="960" data-img="images/dendrobium.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="phalaenopsis elegant white, small pot">
+                <img src="images/phalaenopsis.jpg" alt="Phalaenopsis" loading="lazy" decoding="async">
+                <h3>Phalaenopsis</h3>
+                <p>Elegant White, Small Pot</p>
+                <p class="plant-price"><del>৳900</del> <strong>৳850</strong></p>
+                <button type="button" data-action="wish" data-name="Phalaenopsis" data-price="850" data-img="images/phalaenopsis.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Phalaenopsis" data-price="850" data-img="images/phalaenopsis.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="cymbidium rare colors, medium pot">
+                <img src="images/cymbidium.jpg" alt="Cymbidium" loading="lazy" decoding="async">
+                <h3>Cymbidium</h3>
+                <p>Rare Colors, Medium Pot</p>
+                <p class="plant-price"><del>৳850</del> <strong>৳800</strong></p>
+                <button type="button" data-action="wish" data-name="Cymbidium" data-price="800" data-img="images/cymbidium.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Cymbidium" data-price="800" data-img="images/cymbidium.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="foxtail unique shape, medium pot">
+                <img src="images/Foxtail.jpg" alt="Foxtail" loading="lazy" decoding="async">
+                <h3>Foxtail</h3>
+                <p>Unique Shape, Medium Pot</p>
+                <p class="plant-price"><del>৳550</del> <strong>৳500</strong></p>
+                <button type="button" data-action="wish" data-name="Foxtail" data-price="500" data-img="images/Foxtail.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Foxtail" data-price="500" data-img="images/Foxtail.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Succulents ================= -->
+    <section id="succulents">
+        <h2>🌵 Succulent Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="aloe vera famous for its medicinal gel, easy to grow indoors.">
+                <img src="images/aloevera.jpg" alt="Aloe Vera" loading="lazy" decoding="async">
+                <h3>Aloe Vera</h3>
+                <p>Famous for its medicinal gel, easy to grow indoors.</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Aloe Vera" data-price="250" data-img="images/aloevera.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Aloe Vera" data-price="250" data-img="images/aloevera.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="minisucculent beautiful rosette-shaped succulent, low maintenance.">
+                <img src="images/minisucculent.jpg" alt="Minisucculent" loading="lazy" decoding="async">
+                <h3>Minisucculent</h3>
+                <p>Beautiful rosette-shaped succulent, low maintenance.</p>
+                <p class="plant-price"><del>৳400</del> <strong>৳350</strong></p>
+                <button type="button" data-action="wish" data-name="Minisucculent" data-price="350" data-img="images/minisucculent.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Minisucculent" data-price="350" data-img="images/minisucculent.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="jade plant known as the lucky money plant, symbol of prosperity.">
+                <img src="images/Jadeplant.jpg" alt="Jade Plant" loading="lazy" decoding="async">
+                <h3>Jade Plant</h3>
+                <p>Known as the lucky money plant, symbol of prosperity.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Jade Plant" data-price="450" data-img="images/Jadeplant.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Jade Plant" data-price="450" data-img="images/Jadeplant.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="string of pearls unique trailing succulent, perfect for hanging baskets.">
+                <img src="images/StringofPearls.jpg" alt="String of Pearls" loading="lazy" decoding="async">
+                <h3>String of Pearls</h3>
+                <p>Unique trailing succulent, perfect for hanging baskets.</p>
+                <p class="plant-price"><del>৳600</del> <strong>৳550</strong></p>
+                <button type="button" data-action="wish" data-name="String of Pearls" data-price="550" data-img="images/StringofPearls.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="String of Pearls" data-price="550" data-img="images/StringofPearls.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Palms ================= -->
+    <section id="palms">
+        <h2>🌴 Palm Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="areca palm elegant indoor palm, purifies air and adds greenery.">
+                <img src="images/arecapalm.jpg" alt="Areca Palm" loading="lazy" decoding="async">
+                <h3>Areca Palm</h3>
+                <p>Elegant indoor palm, purifies air and adds greenery.</p>
+                <p class="plant-price"><del>৳550</del> <strong>৳500</strong></p>
+                <button type="button" data-action="wish" data-name="Areca Palm" data-price="500" data-img="images/arecapalm.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Areca Palm" data-price="500" data-img="images/arecapalm.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="date palm classic palm, suitable for gardens and large pots.">
+                <img src="images/datepalm.jpg" alt="Date Palm" loading="lazy" decoding="async">
+                <h3>Date Palm</h3>
+                <p>Classic palm, suitable for gardens and large pots.</p>
+                <p class="plant-price"><del>৳700</del> <strong>৳650</strong></p>
+                <button type="button" data-action="wish" data-name="Date Palm" data-price="650" data-img="images/datepalm.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Date Palm" data-price="650" data-img="images/datepalm.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="fishtail palm unique fishtail-shaped leaves, tropical beauty.">
+                <img src="images/fishtailpalm.jpg" alt="Fishtail Palm" loading="lazy" decoding="async">
+                <h3>Fishtail Palm</h3>
+                <p>Unique fishtail-shaped leaves, tropical beauty.</p>
+                <p class="plant-price"><del>৳600</del> <strong>৳550</strong></p>
+                <button type="button" data-action="wish" data-name="Fishtail Palm" data-price="550" data-img="images/fishtailpalm.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Fishtail Palm" data-price="550" data-img="images/fishtailpalm.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="king palm large and lush palm, suitable for large pots and gardens.">
+                <img src="images/kingpalm.jpg" alt="King Palm" loading="lazy" decoding="async">
+                <h3>King Palm</h3>
+                <p>Large and lush palm, suitable for large pots and gardens.</p>
+                <p class="plant-price"><del>৳900</del> <strong>৳850</strong></p>
+                <button type="button" data-action="wish" data-name="King Palm" data-price="850" data-img="images/kingpalm.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="King Palm" data-price="850" data-img="images/kingpalm.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Medicinal Plants ================= -->
+    <section id="medicinal">
+        <h2>🌿 Medicinal Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="tulsi known as holy basil, boosts immunity and has spiritual value.">
+                <img src="images/tulsi.jpg" alt="Tulsi" loading="lazy" decoding="async">
+                <h3>Tulsi</h3>
+                <p>Known as Holy Basil, boosts immunity and has spiritual value.</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳150</strong></p>
+                <button type="button" data-action="wish" data-name="Tulsi" data-price="150" data-img="images/tulsi.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Tulsi" data-price="150" data-img="images/tulsi.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="neem powerful medicinal plant, natural antiseptic and purifier.">
+                <img src="images/neem.jpg" alt="Neem" loading="lazy" decoding="async">
+                <h3>Neem</h3>
+                <p>Powerful medicinal plant, natural antiseptic and purifier.</p>
+                <p class="plant-price"><del>৳400</del> <strong>৳300</strong></p>
+                <button type="button" data-action="wish" data-name="Neem" data-price="300" data-img="images/neem.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Neem" data-price="300" data-img="images/neem.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="mint (medicinal) herbal remedy for stress relief and energy boosting.">
+                <img src="images/mint.jpg" alt="Mint (Medicinal)" loading="lazy" decoding="async">
+                <h3>Mint (Medicinal)</h3>
+                <p>Herbal remedy for stress relief and energy boosting.</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Mint (Medicinal)" data-price="250" data-img="images/mint.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Mint (Medicinal)" data-price="250" data-img="images/mint.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="rosemary fragrant herb, great for cooking and medicinal use.">
+                <img src="images/Rosemary.jpg" alt="Rosemary" loading="lazy" decoding="async">
+                <h3>Rosemary</h3>
+                <p>Fragrant herb, great for cooking and medicinal use.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Rosemary" data-price="450" data-img="images/Rosemary.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Rosemary" data-price="450" data-img="images/Rosemary.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Fruit Plants ================= -->
+    <section id="fruits">
+        <h2>🍋 Fruit Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="mango the king of fruits, sweet and tropical delight.">
+                <img src="images/mango.jpg" alt="Mango" loading="lazy" decoding="async">
+                <h3>Mango</h3>
+                <p>The king of fruits, sweet and tropical delight.</p>
+                <p class="plant-price"><del>৳350</del> <strong>৳300</strong></p>
+                <button type="button" data-action="wish" data-name="Mango" data-price="300" data-img="images/mango.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Mango" data-price="300" data-img="images/mango.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="orange citrus fruit full of vitamin c, juicy and fresh.">
+                <img src="images/orange.jpg" alt="Orange" loading="lazy" decoding="async">
+                <h3>Orange</h3>
+                <p>Citrus fruit full of Vitamin C, juicy and fresh.</p>
+                <p class="plant-price"><del>৳450</del> <strong>৳400</strong></p>
+                <button type="button" data-action="wish" data-name="Orange" data-price="400" data-img="images/orange.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Orange" data-price="400" data-img="images/orange.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="grape nutritious fruit with unique flavor, easy to grow.">
+                <img src="images/Grape.jpg" alt="Grape" loading="lazy" decoding="async">
+                <h3>Grape</h3>
+                <p>Nutritious fruit with unique flavor, easy to grow.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Grape" data-price="450" data-img="images/Grape.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Grape" data-price="450" data-img="images/Grape.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="papaya familiar and tasty fruit, rich in vitamins and enzymes.">
+                <img src="images/Papaya.jpg" alt="Papaya" loading="lazy" decoding="async">
+                <h3>Papaya</h3>
+                <p>Familiar and tasty fruit, rich in vitamins and enzymes.</p>
+                <p class="plant-price"><del>৳450</del> <strong>৳400</strong></p>
+                <button type="button" data-action="wish" data-name="Papaya" data-price="400" data-img="images/Papaya.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Papaya" data-price="400" data-img="images/Papaya.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Vegetable Plants ================= -->
+    <section id="vegetables">
+        <h2>🥬 Vegetable Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="tomato easy to grow, fresh and juicy vegetable for daily use.">
+                <img src="images/tomato.jpg" alt="Tomato" loading="lazy" decoding="async">
+                <h3>Tomato</h3>
+                <p>Easy to grow, fresh and juicy vegetable for daily use.</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Tomato" data-price="250" data-img="images/tomato.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Tomato" data-price="250" data-img="images/tomato.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="chili versatile vegetable, perfect for curries and fries.">
+                <img src="images/chili.jpg" alt="Chili" loading="lazy" decoding="async">
+                <h3>Chili</h3>
+                <p>Versatile vegetable, perfect for curries and fries.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳230</strong></p>
+                <button type="button" data-action="wish" data-name="Chili" data-price="230" data-img="images/chili.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Chili" data-price="230" data-img="images/chili.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="spinach nutritious green leaf, rich in vitamins and minerals.">
+                <img src="images/spinach.jpg" alt="Spinach" loading="lazy" decoding="async">
+                <h3>Spinach</h3>
+                <p>Nutritious green leaf, rich in vitamins and minerals.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳200</strong></p>
+                <button type="button" data-action="wish" data-name="Spinach" data-price="200" data-img="images/spinach.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Spinach" data-price="200" data-img="images/spinach.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="cucumber refreshing vegetable, perfect for salads and snacks.">
+                <img src="images/cucumber.jpg" alt="Cucumber" loading="lazy" decoding="async">
+                <h3>Cucumber</h3>
+                <p>Refreshing vegetable, perfect for salads and snacks.</p>
+                <p class="plant-price"><del>৳200</del> <strong>৳150</strong></p>
+                <button type="button" data-action="wish" data-name="Cucumber" data-price="150" data-img="images/cucumber.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Cucumber" data-price="150" data-img="images/cucumber.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Herbal / Spice Plants ================= -->
+    <section id="herbalplant">
+        <h2>🌿Herbal / Spice Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="mint (herbal) easy to grow, fresh and perfect herbal plant for daily use.">
+                <img src="images/mint.jpg" alt="Mint (Herbal)" loading="lazy" decoding="async">
+                <h3>Mint (Herbal)</h3>
+                <p>Easy to grow, fresh and perfect herbal plant for daily use.</p>
+                <p class="plant-price"><del>৳150</del> <strong>৳100</strong></p>
+                <button type="button" data-action="wish" data-name="Mint (Herbal)" data-price="100" data-img="images/mint.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Mint (Herbal)" data-price="100" data-img="images/mint.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="coriander versatile herb, perfect for garnishing and flavoring dishes.">
+                <img src="images/coriander.jpg" alt="Coriander" loading="lazy" decoding="async">
+                <h3>Coriander</h3>
+                <p>Versatile herb, perfect for garnishing and flavoring dishes.</p>
+                <p class="plant-price"><del>৳200</del> <strong>৳120</strong></p>
+                <button type="button" data-action="wish" data-name="Coriander" data-price="120" data-img="images/coriander.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Coriander" data-price="120" data-img="images/coriander.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="curry leaf nutritious green leaf, rich in fragrance and minerals.">
+                <img src="images/curryleaf.jpg" alt="Curry Leaf" loading="lazy" decoding="async">
+                <h3>Curry Leaf</h3>
+                <p>Nutritious green leaf, rich in fragrance and minerals.</p>
+                <p class="plant-price"><del>৳200</del> <strong>৳150</strong></p>
+                <button type="button" data-action="wish" data-name="Curry Leaf" data-price="150" data-img="images/curryleaf.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Curry Leaf" data-price="150" data-img="images/curryleaf.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="black pepper spicy and aromatic, a must-have in every kitchen.">
+                <img src="images/blackpepper.jpg" alt="Black Pepper" loading="lazy" decoding="async">
+                <h3>Black Pepper</h3>
+                <p>Spicy and aromatic, a must-have in every kitchen.</p>
+                <p class="plant-price"><del>৳200</del> <strong>৳150</strong></p>
+                <button type="button" data-action="wish" data-name="Black Pepper" data-price="150" data-img="images/blackpepper.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Black Pepper" data-price="150" data-img="images/blackpepper.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Aquatic Plants ================= -->
+    <section id="aquatic">
+        <h2>🌸 Aquatic Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="lotus the king of aquatic flowers, symbol of love and beauty.">
+                <img src="images/lotus.jpg" alt="Lotus" loading="lazy" decoding="async">
+                <h3>Lotus</h3>
+                <p>The king of aquatic flowers, symbol of love and beauty.</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Lotus" data-price="250" data-img="images/lotus.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Lotus" data-price="250" data-img="images/lotus.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="water lily bright white/pink coloured flowers, easy to grow in water.">
+                <img src="images/waterlily.jpg" alt="Water Lily" loading="lazy" decoding="async">
+                <h3>Water Lily</h3>
+                <p>Bright white/pink coloured flowers, easy to grow in water.</p>
+                <p class="plant-price"><del>৳400</del> <strong>৳340</strong></p>
+                <button type="button" data-action="wish" data-name="Water Lily" data-price="340" data-img="images/waterlily.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Water Lily" data-price="340" data-img="images/waterlily.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="duckweed pond plant, easy to maintain, loved worldwide.">
+                <img src="images/duckweed.jpg" alt="Duckweed" loading="lazy" decoding="async">
+                <h3>Duckweed</h3>
+                <p>Pond plant, easy to maintain, loved worldwide.</p>
+                <p class="plant-price"><del>৳200</del> <strong>৳150</strong></p>
+                <button type="button" data-action="wish" data-name="Duckweed" data-price="150" data-img="images/duckweed.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Duckweed" data-price="150" data-img="images/duckweed.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="water hyacinth floating plant with beautiful purple flowers.">
+                <img src="images/Waterhyacinth.jpg" alt="Water Hyacinth" loading="lazy" decoding="async">
+                <h3>Water Hyacinth</h3>
+                <p>Floating plant with beautiful purple flowers.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳200</strong></p>
+                <button type="button" data-action="wish" data-name="Water Hyacinth" data-price="200" data-img="images/Waterhyacinth.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Water Hyacinth" data-price="200" data-img="images/Waterhyacinth.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Trees ================= -->
+    <section id="trees">
+        <h2>🌳 Tree Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="bonsai miniature tree, symbolizing harmony, patience, and balance.">
+                <img src="images/Bonsai.jpg" alt="Bonsai" loading="lazy" decoding="async">
+                <h3>Bonsai</h3>
+                <p>Miniature tree, symbolizing harmony, patience, and balance.</p>
+                <p class="plant-price"><del>৳550</del> <strong>৳500</strong></p>
+                <button type="button" data-action="wish" data-name="Bonsai" data-price="500" data-img="images/Bonsai.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Bonsai" data-price="500" data-img="images/Bonsai.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="jackfruit tree produces sweet, tropical fruits; perfect for gardens.">
+                <img src="images/jackfruit-tree.jpg" alt="Jackfruit Tree" loading="lazy" decoding="async">
+                <h3>Jackfruit Tree</h3>
+                <p>Produces sweet, tropical fruits; perfect for gardens.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳400</strong></p>
+                <button type="button" data-action="wish" data-name="Jackfruit Tree" data-price="400" data-img="images/jackfruit-tree.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Jackfruit Tree" data-price="400" data-img="images/jackfruit-tree.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="lemon tree fresh citrus fruits and fragrant flowers for outdoor spaces.">
+                <img src="images/lemon-tree.jpg" alt="Lemon Tree" loading="lazy" decoding="async">
+                <h3>Lemon Tree</h3>
+                <p>Fresh citrus fruits and fragrant flowers for outdoor spaces.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Lemon Tree" data-price="450" data-img="images/lemon-tree.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Lemon Tree" data-price="450" data-img="images/lemon-tree.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="guava tree easy-to-grow fruit tree with delicious guavas.">
+                <img src="images/guava-tree.jpg" alt="Guava Tree" loading="lazy" decoding="async">
+                <h3>Guava Tree</h3>
+                <p>Easy-to-grow fruit tree with delicious guavas.</p>
+                <p class="plant-price"><del>৳550</del> <strong>৳500</strong></p>
+                <button type="button" data-action="wish" data-name="Guava Tree" data-price="500" data-img="images/guava-tree.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Guava Tree" data-price="500" data-img="images/guava-tree.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Cactus ================= -->
+    <section id="cactus">
+        <h2>🌵 Cactus Plants</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="decorative cactus small, easy-to-care-for cactus perfect for indoor decoration.">
+                <img src="images/decorative-cactus.jpg" alt="Decorative Cactus" loading="lazy" decoding="async">
+                <h3>Decorative Cactus</h3>
+                <p>Small, easy-to-care-for cactus perfect for indoor decoration.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳200</strong></p>
+                <button type="button" data-action="wish" data-name="Decorative Cactus" data-price="200" data-img="images/decorative-cactus.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Decorative Cactus" data-price="200" data-img="images/decorative-cactus.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="flowering cactus colorful blooms, requires minimal care.">
+                <img src="images/flowering-cactus.jpg" alt="Flowering Cactus" loading="lazy" decoding="async">
+                <h3>Flowering Cactus</h3>
+                <p>Colorful blooms, requires minimal care.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳400</strong></p>
+                <button type="button" data-action="wish" data-name="Flowering Cactus" data-price="400" data-img="images/flowering-cactus.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Flowering Cactus" data-price="400" data-img="images/flowering-cactus.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="fruit cactus produces edible fruits, medium pot, easy care.">
+                <img src="images/fruit-cactus.jpg" alt="Fruit Cactus" loading="lazy" decoding="async">
+                <h3>Fruit Cactus</h3>
+                <p>Produces edible fruits, medium pot, easy care.</p>
+                <p class="plant-price"><del>৳600</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Fruit Cactus" data-price="450" data-img="images/fruit-cactus.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Fruit Cactus" data-price="450" data-img="images/fruit-cactus.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="succulent cactus a chic desert beauty that thrives on sunshine and simplicity">
+                <img src="images/Succulentcactus.jpg" alt="Succulent Cactus" loading="lazy" decoding="async">
+                <h3>Succulent Cactus</h3>
+                <p>a chic desert beauty that thrives on sunshine and simplicity</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Succulent Cactus" data-price="450" data-img="images/Succulentcactus.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Succulent Cactus" data-price="450" data-img="images/Succulentcactus.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Gardening Instruments ================= -->
+    <section id="instruments">
+        <h2>🛠️ Gardening Instruments</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="shovel durable tool for digging soil and planting seedlings.">
+                <img src="images/shovel.jpg" alt="Shovel" loading="lazy" decoding="async">
+                <h3>Shovel</h3>
+                <p>Durable tool for digging soil and planting seedlings.</p>
+                <p class="plant-price"><del>৳500</del> <strong>৳450</strong></p>
+                <button type="button" data-action="wish" data-name="Shovel" data-price="450" data-img="images/shovel.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Shovel" data-price="450" data-img="images/shovel.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="pruning shears perfect for trimming plants and maintaining their shape.">
+                <img src="images/pruning-shears.jpg" alt="Pruning Shears" loading="lazy" decoding="async">
+                <h3>Pruning Shears</h3>
+                <p>Perfect for trimming plants and maintaining their shape.</p>
+                <p class="plant-price"><del>৳600</del> <strong>৳500</strong></p>
+                <button type="button" data-action="wish" data-name="Pruning Shears" data-price="500" data-img="images/pruning-shears.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Pruning Shears" data-price="500" data-img="images/pruning-shears.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="watering can easy watering for indoor and outdoor plants.">
+                <img src="images/watering-can.jpg" alt="Watering Can" loading="lazy" decoding="async">
+                <h3>Watering Can</h3>
+                <p>Easy watering for indoor and outdoor plants.</p>
+                <p class="plant-price"><del>৳350</del> <strong>৳300</strong></p>
+                <button type="button" data-action="wish" data-name="Watering Can" data-price="300" data-img="images/watering-can.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Watering Can" data-price="300" data-img="images/watering-can.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="gardening gloves protect your hands while gardening with these durable gloves.">
+                <img src="images/gardening-gloves.jpg" alt="Gardening Gloves" loading="lazy" decoding="async">
+                <h3>Gardening Gloves</h3>
+                <p>Protect your hands while gardening with these durable gloves.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳200</strong></p>
+                <button type="button" data-action="wish" data-name="Gardening Gloves" data-price="200" data-img="images/gardening-gloves.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Gardening Gloves" data-price="200" data-img="images/gardening-gloves.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= Pots & Containers ================= -->
+    <section id="pots">
+        <h2>🏺 Pots & Containers</h2>
+        <div class="plant-grid">
+            <div class="plant-item" data-search="ceramic pot elegant ceramic pot suitable for indoor plants.">
+                <img src="images/ceramic-pot.jpg" alt="Ceramic Pot" loading="lazy" decoding="async">
+                <h3>Ceramic Pot</h3>
+                <p>Elegant ceramic pot suitable for indoor plants.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳200</strong></p>
+                <button type="button" data-action="wish" data-name="Ceramic Pot" data-price="200" data-img="images/ceramic-pot.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Ceramic Pot" data-price="200" data-img="images/ceramic-pot.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="terracotta pot classic clay pot for healthy plant growth.">
+                <img src="images/terracotta-pot.jpg" alt="Terracotta Pot" loading="lazy" decoding="async">
+                <h3>Terracotta Pot</h3>
+                <p>Classic clay pot for healthy plant growth.</p>
+                <p class="plant-price"><del>৳350</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Terracotta Pot" data-price="250" data-img="images/terracotta-pot.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Terracotta Pot" data-price="250" data-img="images/terracotta-pot.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="plastic pot lightweight, durable, and easy to move around.">
+                <img src="images/plastic-pot.jpg" alt="Plastic Pot" loading="lazy" decoding="async">
+                <h3>Plastic Pot</h3>
+                <p>Lightweight, durable, and easy to move around.</p>
+                <p class="plant-price"><del>৳250</del> <strong>৳120</strong></p>
+                <button type="button" data-action="wish" data-name="Plastic Pot" data-price="120" data-img="images/plastic-pot.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Plastic Pot" data-price="120" data-img="images/plastic-pot.jpg">Add to Cart</button>
+            </div>
+            <div class="plant-item" data-search="wooden pot handcrafted wooden pot for a rustic touch.">
+                <img src="images/wooden-pot.jpg" alt="Wooden Pot" loading="lazy" decoding="async">
+                <h3>Wooden Pot</h3>
+                <p>Handcrafted wooden pot for a rustic touch.</p>
+                <p class="plant-price"><del>৳300</del> <strong>৳250</strong></p>
+                <button type="button" data-action="wish" data-name="Wooden Pot" data-price="250" data-img="images/wooden-pot.jpg">❤ Add to Wishlist</button>
+                <button type="button" data-action="cart" data-name="Wooden Pot" data-price="250" data-img="images/wooden-pot.jpg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <p id="noResults" hidden>No products match your search. Try another word 🌱</p>
+
+    <div id="site-footer"></div>
+
+    <script src="js/site.js"></script>
+    <script>
+        (function() {
+            /* ---- Add to cart / wishlist (one handler for every button) ---- */
+            document.addEventListener('click', function(e) {
+                var b = e.target.closest('button[data-action]');
+                if (!b || b.disabled) return;
+                var d = b.dataset;
+                if (d.action === 'cart') PA.addToCart(d.name, d.price, d.img);
+                if (d.action === 'wish') PA.addToWishlist(d.name, d.price, d.img);
+            });
+
+            /* ---- Plants added by the admin ---- */
+            var plants = PA.getPlants();
+            if (plants.length) {
+                var grid = document.getElementById('newArrivalsGrid');
+                plants.forEach(function(p) {
+                    var out = p.stock === 0;
+                    var card = PA.el('div', {
+                        'class': 'plant-item',
+                        'data-search': (p.name + ' ' + p.category).toLowerCase()
+                    }, [
+                        PA.el('img', {
+                            src: 'images/plant-placeholder.svg',
+                            alt: p.name,
+                            loading: 'lazy'
+                        }),
+                        PA.el('h3', {
+                            text: p.name
+                        }),
+                        PA.el('p', {
+                            text: p.category
+                        }),
+                        PA.el('p', {
+                            'class': 'plant-price'
+                        }, [PA.el('strong', {
+                            text: PA.money(p.price)
+                        })]),
+                        PA.el('p', {
+                            'class': 'stock' + (out ? ' out' : ''),
+                            text: out ? 'Out of stock' : 'In stock: ' + p.stock
+                        }),
+                        PA.el('button', {
+                            type: 'button',
+                            'data-action': 'wish',
+                            'data-name': p.name,
+                            'data-price': p.price,
+                            'data-img': 'images/plant-placeholder.svg',
+                            text: '❤ Add to Wishlist'
+                        }),
+                        PA.el('button', Object.assign({
+                            type: 'button',
+                            'data-action': 'cart',
+                            'data-name': p.name,
+                            'data-price': p.price,
+                            'data-img': 'images/plant-placeholder.svg',
+                            text: out ? 'Out of stock' : 'Add to Cart'
+                        }, out ? {
+                            disabled: 'disabled'
+                        } : {}))
+                    ]);
+                    grid.appendChild(card);
+                });
+                document.getElementById('new-arrivals').hidden = false;
+                document.getElementById('newArrivalsLink').hidden = false;
+            }
+
+            /* ---- Search ---- */
+            var input = document.getElementById('shopSearch');
+            var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+            var none = document.getElementById('noResults');
+
+            function applySearch() {
+                var q = input.value.trim().toLowerCase();
+                var anyVisible = false;
+                sections.forEach(function(sec) {
+                    var items = sec.querySelectorAll('.plant-item');
+                    var shown = 0;
+                    items.forEach(function(item) {
+                        var match = !q || (item.getAttribute('data-search') || '').indexOf(q) !== -1;
+                        item.hidden = !match;
+                        if (match) shown++;
+                    });
+                    if (sec.id === 'new-arrivals' && !items.length) return;
+                    sec.hidden = shown === 0;
+                    if (shown) anyVisible = true;
+                });
+                none.hidden = anyVisible;
+            }
+            input.addEventListener('input', applySearch);
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantAura – Online Plant Shop</title>
+    <meta name="description" content="PlantAura is an online plant shop: indoor plants, orchids, succulents, fruit trees, herbs, pots and gardening tools, delivered with care.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/aura.css">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* Fullscreen video container */
+    
+        #videoIntro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        #videoIntro video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        #mainContent {
+            display: none;
+        }
+        /* intro already seen in this browser session: go straight to the site */
+        
+        .no-intro #videoIntro {
+            display: none;
+        }
+        
+        .no-intro #mainContent {
+            display: block;
+        }
+        
+        #skipIntro {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font: 600 1rem 'Segoe UI', Arial, sans-serif;
+            cursor: pointer;
+        }
+        
+        #skipIntro:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+
+<body data-page="home">
+    <script>
+        // Show the intro once per browser session (and never for people who prefer reduced motion)
+        (function() {
+            try {
+                var seen = sessionStorage.getItem('pa_intro') === '1';
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (seen || reduce) document.documentElement.classList.add('no-intro');
+            } catch (e) {}
+        })();
+    </script>
+    <!-- Fullscreen Video Intro -->
+    <div id="videoIntro">
+        <video id="introVideo" autoplay muted playsinline preload="auto">
+      <source src="videos/intro.mp4" type="video/mp4">
+    </video>
+        <button type="button" id="skipIntro">Skip intro ⏭</button>
+    </div>
+
+    <!-- Main Website Content -->
+    <div id="mainContent">
+        <!-- Header (shared: see js/site.js) -->
+        <div id="site-header"></div>
+        <header style="padding: 40px; text-align: center; background-color: #e8f5e9;">
+            <h1 style="font-size: 4em; color: #05dac8;">Welcome to Our Plant Shop</h1>
+            <p style="font-size: 1.2em; color: #552929;">Breathe life into your space with nature’s quiet elegance.</p>
+        </header>
+
+
+        <!-- Promo banner-->
+        <div class="promo-banner">
+            <img src="images/bloom.jpg" alt="PlantAura: life blooms with green" class="promo-img">
+
+            <div class="promo-content">
+                <h2 class="slogan">Life blooms with green</h2>
+                <h1 class="brand">PLANTAURA</h1>
+                <p class="tagline">Your Plant Specialist</p>
+                <a href="shop.html" class="shop-btn">SHOP NOW</a>
+                <div class="contact-info">
+                    <p>@plantaura | Online Plant Shop | +88012-3456-7890</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discount Banner -->
+        <section id="discount-banner">
+            <div class="banner-container">
+                <div class="banner">🎉 20% OFF on Indoor Plants!</div>
+                <div class="banner">🌿 Free Shipping on orders over 1000৳</div>
+                <div class="banner">🔥 Limited Time Offer: Buy 2 Get 1 Free</div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+
+        <section id="about" style="font-family: 'Segoe UI', sans-serif; background-color: #f5f5f5; padding: 40px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 40px; max-width: 1200px; margin: auto;">
+
+                <!-- Video Section -->
+                <div style="flex: 1 1 500px; min-width: 300px; display: flex; align-items: center;">
+                    <video autoplay loop muted controls style="width: 100%; height: 100%; border-radius: 8px; object-fit: cover;">
+        <source src="videos/about.mp4" type="video/mp4">
+      </video>
+                </div>
+
+                <!-- About Text Section -->
+                <div style="flex: 1 1 500px; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="font-size: 2.5em; color: #2e7d32;">About Plantaura</h2>
+                    <p style="font-size: 1.2em; color: #555; line-height: 1.8;">
+                        At <strong>Plantaura</strong>, we believe that every leaf tells a story and every space deserves a breath of life. Born from a passion for greenery and a vision of serenity, our online plant shop is more than just a marketplace—
+                        it's a celebration of nature’s quiet elegance.
+                    </p>
+                    <p style="font-size: 1.2em; color: #555; line-height: 1.8;">
+                        We curate a thoughtful selection of indoor and outdoor plants, each chosen for its beauty, resilience, and ability to transform your environment. Whether you're a seasoned plant parent or just beginning your botanical journey, Plantaura is here to guide
+                        you with expert care tips, stylish accessories, and a touch of inspiration.
+                    </p>
+                    <p style="font-size: 1.2em; color: #555; line-height: 1.8;">
+                        Rooted in sustainability and grown with love, our mission is simple:<br>
+                        <em>To help you create spaces that thrive—naturally, effortlessly, beautifully.❤️</em>
+                    </p>
+                    <p style="font-size: 1.2em; color: #2e7d32; font-weight: bold;">Welcome to Plantaura.<br> Let your aura bloom.🌱</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="our-story" class="our-story">
+            <div class="story-container">
+                <!-- Text Section -->
+                <div class="story-text">
+                    <h2>🌿 Our Story & Mission</h2>
+                    <p>
+                        Plantaura is more than a shop—it’s a shared dream between three friends:
+                        <strong>Sabiha</strong>, <strong>Shamima</strong>, and <strong>Anika</strong>. Rooted in friendship and a love for nature, we created this space to help people reconnect with greenery, calm, and care.
+                    </p>
+                    <p>
+                        Every plant we share carries a story. Every leaf whispers a secret of growth, patience, and hope. Our mission is to make homes feel alive, hearts feel lighter, and nature feel closer. We believe plants are not just decor—they’re healing companions.
+                    </p>
+                    <p>
+                        In every seed lies a promise, in every bloom a dream. Nurturing a plant is like nurturing your soul—it teaches patience, gratitude, and joy in small things.
+                    </p>
+                    <p>
+                        We dream of homes filled with green whispers, gentle sunlight, and quiet moments that remind us of life’s simple magic. At Plantaura, every plant is a friend, every pot a little universe of hope.
+                    </p>
+                    <p>
+                        Let’s grow together, celebrate every tiny victory, and find happiness in nurturing life around us. Because just like plants, our dreams flourish when given care and love.
+                    </p>
+                    <p class="highlight">
+                        From our hands to yours—thank you for growing with us 🌱 May your days be greener, your heart lighter, and your world filled with blooming dreams.💚💚
+                    </p>
+                </div>
+
+                <!-- Image Section -->
+                <div class="story-image">
+                    <img src="images/three-friends.jpg" alt="Three friends planting together" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <style>
+            /* --- Our Story Section --- */
+            
+            .our-story {
+                background-color: #f0fdf4;
+                padding: 60px 20px;
+                font-family: 'Segoe UI', sans-serif;
+            }
+            
+            .story-container {
+                max-width: 1200px;
+                margin: auto;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 40px;
+                align-items: center;
+            }
+            
+            .story-text {
+                flex: 1 1 500px;
+                min-width: 300px;
+            }
+            
+            .story-text h2 {
+                font-size: 2.6em;
+                color: #2e7d32;
+                margin-bottom: 20px;
+                line-height: 1.2;
+            }
+            
+            .story-text p {
+                font-size: 1.15em;
+                color: #444;
+                line-height: 1.8;
+                margin-bottom: 20px;
+            }
+            
+            .story-text .highlight {
+                font-size: 1.15em;
+                color: #2e7d32;
+                font-weight: bold;
+                margin-top: 30px;
+                font-style: italic;
+            }
+            
+            .story-image {
+                flex: 1 1 500px;
+                min-width: 300px;
+            }
+            
+            .story-image img {
+                width: 97%;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            
+            .story-image img:hover {
+                transform: scale(1.04);
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+            }
+            /* --- Responsive --- */
+            
+            @media (max-width: 768px) {
+                .story-container {
+                    flex-direction: column;
+                }
+                .story-text h2 {
+                    font-size: 2.2em;
+                    text-align: center;
+                }
+                .story-text p {
+                    font-size: 1.05em;
+                    text-align: center;
+                }
+                .story-text .highlight {
+                    text-align: center;
+                }
+            }
+        </style>
+
+        <section id="customer-reviews" class="customer-reviews">
+            <div class="reviews-container">
+                <h2>🌟 What Our Customers Say</h2>
+                <p>Real stories from plant lovers who’ve grown with Plantaura.</p>
+
+                <!-- Top 3 Reviews -->
+                <div class="reviews-grid" id="top-reviews-grid"></div>
+
+                <!-- Load More Button -->
+                <div class="review-button">
+                    <button id="loadMoreBtn">➕ Show More Reviews</button>
+                </div>
+
+                <!-- More Reviews -->
+                <div class="reviews-grid" id="more-reviews-grid"></div>
+
+                <!-- Write a Review -->
+                <div class="review-form" id="write-review">
+                    <h3>📝 Write Your Review</h3>
+                    <form id="reviewForm" autocomplete="off">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="text" id="role" placeholder="Your Role & City" required>
+                        <textarea id="text" placeholder="Your Review" required></textarea>
+                        <button type="submit">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            .customer-reviews {
+                padding: 60px 20px;
+                background: linear-gradient(to right, #e8f5e9, #f1f8e9);
+                font-family: 'Segoe UI', sans-serif;
+                color: #2e7d32;
+                transition: all 0.3s ease-in-out;
+            }
+            
+            .reviews-container {
+                max-width: 1000px;
+                margin: auto;
+                text-align: center;
+            }
+            
+            .reviews-container h2 {
+                font-size: 2em;
+                margin-bottom: 10px;
+            }
+            
+            .reviews-container p {
+                font-size: 1.1em;
+                color: #555;
+                margin-bottom: 40px;
+            }
+            
+            .reviews-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+                margin-bottom: 30px;
+            }
+            
+            .review-card {
+                background: #fff;
+                border-radius: 14px;
+                padding: 20px;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+                animation: fadeIn 0.6s ease-in;
+            }
+            
+            .review-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            }
+            
+            .review-header {
+                display: flex;
+                align-items: center;
+                margin-bottom: 15px;
+                text-align: left;
+            }
+            
+            .review-header img {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                margin-right: 12px;
+                object-fit: cover;
+            }
+            
+            .review-header strong {
+                display: block;
+                font-size: 1.05em;
+                color: #1b5e20;
+            }
+            
+            .review-header span {
+                font-size: 0.9em;
+                color: #777;
+            }
+            
+            .review-text {
+                font-style: italic;
+                color: #333;
+                margin: 12px 0;
+            }
+            
+            .review-stars {
+                color: #ffb300;
+                font-size: 1.2em;
+            }
+            
+            .review-button {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            
+            .review-button button {
+                background-color: #2e7d32;
+                color: #fff;
+                padding: 12px 28px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 1em;
+                transition: background 0.3s ease;
+            }
+            
+            .review-button button:hover {
+                background-color: #1b5e20;
+            }
+            
+            .review-form {
+                background: #c8e6c9;
+                padding: 30px;
+                border-radius: 14px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                text-align: left;
+            }
+            
+            .review-form h3 {
+                color: #2e7d32;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            
+            .review-form input,
+            .review-form textarea {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-family: inherit;
+                resize: none;
+            }
+            
+            .review-form textarea {
+                min-height: 100px;
+            }
+            
+            .review-form button {
+                background-color: #2e7d32;
+                color: #fff;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                width: 100%;
+                transition: background 0.3s ease;
+            }
+            
+            .review-form button:hover {
+                background-color: #1b5e20;
+            }
+            
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(15px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+
+        <script>
+            const defaultReviews = [{
+                name: "Farhana Rahman",
+                role: "Teacher from Dhaka",
+                text: "Plantaura brought life into my apartment. The packaging, the care tips, the vibe—everything felt personal.",
+                stars: "★★★★★",
+                img: "images/profile1.svg"
+            }, {
+                name: "Nabila Chowdhury",
+                role: "Journalist from Chittagong",
+                text: "I ordered a peace lily for my mom and she cried happy tears. Plantaura is more than a shop—it’s a feeling.",
+                stars: "★★★★★",
+                img: "images/profile2.svg"
+            }, {
+                name: "Mahmudul Hasan",
+                role: "Govt. Officer from Sylhet",
+                text: "The site feels like a garden. I love the care guides and how the team celebrates nature and friendship.",
+                stars: "★★★★★",
+                img: "images/profile3.svg"
+            }, {
+                name: "Raisa Karim",
+                role: "Student from Rajshahi",
+                text: "My little cactus arrived with a handwritten note. I felt seen. Plantaura is pure joy.",
+                stars: "★★★★★",
+                img: "images/profile4.svg"
+            }, {
+                name: "Tanvir Alam",
+                role: "Photographer from Barisal",
+                text: "I’ve never seen a site so beautifully designed. It’s like walking through a botanical poem.",
+                stars: "★★★★★",
+                img: "images/profile5.svg"
+            }];
+
+            const AVATAR_DEFAULT = "images/default-avatar.svg";
+            const cleanImg = src => (typeof src === "string" && /^images\/[\w.\-]+$/.test(src)) ? src : AVATAR_DEFAULT;
+
+            function loadReviews() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem("plantauraReviews"));
+                    if (Array.isArray(saved) && saved.length) return saved;
+                } catch (e) {}
+                return [...defaultReviews];
+            }
+
+            function saveReviews() {
+                try {
+                    localStorage.setItem("plantauraReviews", JSON.stringify(reviews.slice(0, 50)));
+                } catch (e) {}
+            }
+            let reviews = loadReviews();
+            let reviewIndex = 3;
+            const topGrid = document.getElementById("top-reviews-grid");
+            const moreGrid = document.getElementById("more-reviews-grid");
+            const loadMoreBtn = document.getElementById("loadMoreBtn");
+            const reviewForm = document.getElementById("reviewForm");
+
+            function createReviewCard({
+                name,
+                role,
+                text,
+                stars,
+                img
+            }) {
+                const card = document.createElement("div");
+                card.className = "review-card";
+
+                const header = document.createElement("div");
+                header.className = "review-header";
+                const avatar = document.createElement("img");
+                avatar.src = cleanImg(img);
+                avatar.alt = name;
+                const who = document.createElement("div");
+                const strong = document.createElement("strong");
+                strong.textContent = name;
+                const span = document.createElement("span");
+                span.textContent = role;
+                who.append(strong, span);
+                header.append(avatar, who);
+
+                const quote = document.createElement("p");
+                quote.className = "review-text";
+                quote.textContent = "“" + text + "”";
+
+                const rating = document.createElement("div");
+                rating.className = "review-stars";
+                rating.textContent = stars || "★★★★★";
+
+                card.append(header, quote, rating);
+                return card;
+            }
+
+            function renderReviews() {
+                topGrid.innerHTML = "";
+                moreGrid.innerHTML = "";
+                reviewIndex = 3;
+                reviews.slice(0, 3).forEach(r => topGrid.appendChild(createReviewCard(r)));
+                const more = reviews.length > 3;
+                loadMoreBtn.disabled = !more;
+                loadMoreBtn.textContent = more ? "➕ Show More Reviews" : "✅ All Reviews Loaded";
+            }
+
+            function loadMoreReviews() {
+                const nextBatch = reviews.slice(reviewIndex, reviewIndex + 2);
+                nextBatch.forEach(r => moreGrid.appendChild(createReviewCard(r)));
+                reviewIndex += nextBatch.length;
+                if (reviewIndex >= reviews.length) {
+                    loadMoreBtn.disabled = true;
+                    loadMoreBtn.textContent = "✅ All Reviews Loaded";
+                }
+            }
+            reviewForm.addEventListener("submit", e => {
+                e.preventDefault();
+                const name = document.getElementById("name").value.trim();
+                const role = document.getElementById("role").value.trim();
+                const text = document.getElementById("text").value.trim();
+                if (!name || !role || !text) return;
+                // newest review goes first so the visitor sees it right away
+                reviews.unshift({
+                    name,
+                    role,
+                    text,
+                    stars: "★★★★★",
+                    img: AVATAR_DEFAULT
+                });
+                saveReviews();
+                renderReviews();
+                reviewForm.reset();
+                topGrid.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            });
+            loadMoreBtn.addEventListener("click", loadMoreReviews);
+            renderReviews();
+        </script>
+
+        <!-- Thank You Section -->
+        <section id="thank-you" style="background-color: #e8f5e9; padding: 60px 20px; font-family: 'Segoe UI', sans-serif;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px; max-width: 1200px; margin: auto;">
+
+                <!-- Text Section -->
+                <div style="flex: 1 1 500px; min-width: 300px;">
+                    <h2 style="font-size: 2.5em; color: #2e7d32;">Thank You for Visiting Plantaura 🌱</h2>
+                    <p style="font-size: 1.2em; color: #555; line-height: 1.8; margin-top: 20px;">
+                        Your love for nature inspires us every day. Whether you're here to find your next leafy companion or simply soaking in the serenity of green living, we're grateful to be part of your journey.
+                    </p>
+                    <p style="font-size: 1.2em; color: #2e7d32; font-weight: bold; margin-top: 30px;">
+                        Stay rooted. Stay inspired. Let your aura bloom.
+                    </p>
+                    <p style="font-size: 1em; color: #777; margin-top: 10px;">
+                        — With love, the Plantaura team 💚
+                    </p>
+                </div>
+
+                <!-- Video Section -->
+                <div style="flex: 1 1 500px; min-width: 300px;">
+                    <video autoplay loop muted playsinline style="width: 100%; max-height: 350px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); object-fit: cover;">
+        <source src="videos/thank-you.mp4" type="video/mp4">
+      </video>
+                    <p style="font-size: 1em; color: #777; margin-top: 10px;">
+                        A special thank you message from Plantaura—because your support means the world to us.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Footer (shared) -->
+        <div id="site-footer"></div>
+
+    </div>
+    <script src="js/site.js"></script>
+    <script>
+        function hideIntro() {
+            var intro = document.getElementById('videoIntro');
+            var main = document.getElementById('mainContent');
+            if (intro) intro.style.display = 'none';
+            if (main) main.style.display = 'block';
+            try {
+                sessionStorage.setItem('pa_intro', '1');
+            } catch (e) {}
+            window.scrollTo(0, 0);
+        }
+        (function() {
+            var video = document.getElementById('introVideo');
+            document.getElementById('skipIntro').addEventListener('click', hideIntro);
+            if (video) {
+                video.addEventListener('ended', hideIntro);
+                video.addEventListener('error', hideIntro); // never leave visitors on a black screen
+                var tries = video.querySelector('source');
+                if (tries) tries.addEventListener('error', hideIntro);
+                var p = video.play && video.play();
+                if (p && p.catch) p.catch(hideIntro); // autoplay blocked
+            }
+            setTimeout(function() {
+                if (!document.documentElement.classList.contains('no-intro') && document.getElementById('mainContent').style.display !== 'block') hideIntro();
+            }, 9000); // safety net: the intro is ~4 seconds long
+        })();
+    </script>
+</body>
+
+</html>

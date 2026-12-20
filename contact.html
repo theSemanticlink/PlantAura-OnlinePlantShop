@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | PlantAura – Online Plant Shop</title>
+    <meta name="description" content="Contact PlantAura: ask about plants, orders or delivery.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        body {
+            margin: 0;
+            background: #f0f8f5;
+        }
+        
+        .contact-hero {
+            text-align: center;
+            padding: 40px 16px 10px;
+            font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+        }
+        
+        .contact-hero h1 {
+            margin: 0 0 8px;
+            color: #2e7d32;
+        }
+        
+        .contact-hero p {
+            margin: 0;
+            color: #555;
+        }
+        
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        
+        .contact-wrapper form {
+            flex: 1 1 320px;
+        }
+        
+        .contact-info {
+            flex: 1 1 240px;
+        }
+        
+        .contact-info h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+        
+        .contact-info p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body data-page="contact">
+
+    <div id="site-header"></div>
+
+    <div class="contact-hero">
+        <h1>🌿 Get in Touch</h1>
+        <p>Questions about a plant, an order or delivery? We’d love to hear from you.</p>
+    </div>
+
+    <main class="pa-page">
+        <div class="pa-card contact-wrapper">
+            <form id="contactForm" novalidate>
+                <label class="pa-field">👤 Name
+                    <input type="text" id="cName" name="name" placeholder="Your full name" autocomplete="name" maxlength="80" required>
+                </label>
+                <label class="pa-field">📧 Email
+                    <input type="email" id="cEmail" name="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
+                </label>
+                <label class="pa-field">📝 Message
+                    <textarea id="cMessage" name="message" rows="5" placeholder="Write your message here…" maxlength="1500" required></textarea>
+                </label>
+                <p class="pa-msg" id="cMsg" role="alert"></p>
+                <button type="submit" class="pa-btn">Send Message 🌱</button>
+            </form>
+
+            <div class="contact-info">
+                <h2>📍 Find Us</h2>
+                <p><strong>Phone:</strong> +880 1234 567890</p>
+                <p><strong>Location:</strong> Chattogram (Chittagong), Bangladesh</p>
+                <p><strong>Instagram:</strong> @plantaura</p>
+                <p class="pa-notice">This is a demo shop: messages are saved in this browser and shown in the Admin Dashboard.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/site.js"></script>
+    <script>
+        (function() {
+            var form = document.getElementById('contactForm');
+            var msg = document.getElementById('cMsg');
+            var user = PA.currentUser();
+            if (user) {
+                document.getElementById('cName').value = user.username;
+                document.getElementById('cEmail').value = user.email || '';
+            }
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var name = form.name.value.trim();
+                var email = form.email.value.trim();
+                var text = form.message.value.trim();
+                msg.className = 'pa-msg error';
+                if (!name || !text) {
+                    msg.textContent = 'Please fill in your name and message.';
+                    return;
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    msg.textContent = 'Please enter a valid email address.';
+                    return;
+                }
+                if (!PA.saveMessage({
+                        name: name,
+                        email: email,
+                        message: text
+                    })) {
+                    msg.textContent = 'Could not save your message (browser storage is blocked).';
+                    return;
+                }
+                form.message.value = '';
+                msg.className = 'pa-msg ok';
+                msg.textContent = '✅ Thank you, ' + name + '! Your message has been sent.';
+            });
+        })();
+    </script>
+</body>
+
+</html>

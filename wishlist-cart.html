@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist &amp; Cart | PlantAura – Online Plant Shop</title>
+    <meta name="description" content="Review your PlantAura wishlist and shopping cart.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        body {
+            margin: 0;
+            background: #f0f8f5;
+        }
+        
+        #wishlist {
+            background: #e8f5e9;
+        }
+        
+        .wish-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+            border-bottom: 1px dashed #9ccc65;
+        }
+        
+        .wish-row:last-child {
+            border-bottom: 0;
+        }
+        
+        .wish-row .grow {
+            flex: 1 1 160px;
+        }
+        
+        .wish-row .price {
+            color: #1b5e20;
+            font-weight: 700;
+        }
+        
+        .item-cell {
+            display: flex;
+            align-items: center;
+            min-width: 180px;
+        }
+        
+        .grand td {
+            font-size: 1.1rem;
+            color: #1b5e20;
+        }
+    </style>
+</head>
+
+<body data-page="cart">
+
+    <div id="site-header"></div>
+
+    <main class="pa-page">
+        <h1>🌿 Wishlist &amp; Cart</h1>
+
+        <section class="pa-card" id="wishlist">
+            <h2>💚 Your Wishlist</h2>
+            <div id="wishlistContainer"></div>
+        </section>
+
+        <section class="pa-card" id="cart">
+            <h2>🛒 Your Cart</h2>
+            <div id="cartContainer"></div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/site.js"></script>
+    <script>
+        (function() {
+            var el = PA.el;
+
+            function thumb(src, alt) {
+                return el('img', {
+                    'class': 'pa-thumb',
+                    src: src || 'images/plant-placeholder.svg',
+                    alt: alt
+                });
+            }
+
+            /* ---------- Wishlist ---------- */
+            function renderWishlist() {
+                var box = document.getElementById('wishlistContainer');
+                box.textContent = '';
+                var list = PA.getWishlist();
+                if (!list.length) {
+                    box.appendChild(el('p', {
+                        'class': 'pa-empty'
+                    }, ['Your wishlist is empty. ', el('a', {
+                        href: 'shop.html',
+                        text: 'Find a plant you love →'
+                    })]));
+                    return;
+                }
+                list.forEach(function(item) {
+                    var canMove = item.price !== null;
+                    box.appendChild(el('div', {
+                        'class': 'wish-row'
+                    }, [
+                        thumb(item.img, item.name),
+                        el('div', {
+                            'class': 'grow'
+                        }, [el('strong', {
+                            text: item.name
+                        }), el('div', {
+                            'class': 'price',
+                            text: canMove ? PA.money(item.price) : ''
+                        })]),
+                        el('button', Object.assign({
+                            type: 'button',
+                            'class': 'pa-btn small',
+                            text: 'Move to cart',
+                            onclick: function() {
+                                if (PA.addToCart(item.name, item.price, item.img)) {
+                                    PA.removeFromWishlist(item.name);
+                                    renderAll();
+                                }
+                            }
+                        }, canMove ? {} : {
+                            disabled: 'disabled',
+                            title: 'Open the shop to add this item'
+                        })),
+                        el('button', {
+                            type: 'button',
+                            'class': 'pa-btn small danger',
+                            text: 'Remove',
+                            onclick: function() {
+                                PA.removeFromWishlist(item.name);
+                                renderWishlist();
+                            }
+                        })
+                    ]));
+                });
+            }
+
+            /* ---------- Cart ---------- */
+            function renderCart() {
+                var box = document.getElementById('cartContainer');
+                box.textContent = '';
+                var cart = PA.getCart();
+                if (!cart.length) {
+                    box.appendChild(el('p', {
+                        'class': 'pa-empty'
+                    }, ['Your cart is empty. ', el('a', {
+                        href: 'shop.html',
+                        text: 'Start shopping →'
+                    })]));
+                    return;
+                }
+                var tbody = el('tbody');
+                var items = 0;
+                cart.forEach(function(item) {
+                    items += item.qty;
+                    tbody.appendChild(el('tr', {}, [
+                        el('td', {}, [el('div', {
+                            'class': 'item-cell'
+                        }, [thumb(item.img, item.name), el('span', {
+                            text: item.name
+                        })])]),
+                        el('td', {
+                            text: PA.money(item.price)
+                        }),
+                        el('td', {}, [el('div', {
+                            'class': 'pa-qty'
+                        }, [
+                            el('button', {
+                                type: 'button',
+                                'aria-label': 'Decrease quantity of ' + item.name,
+                                text: '−',
+                                onclick: function() {
+                                    PA.setQty(item.name, item.qty - 1);
+                                    renderCart();
+                                }
+                            }),
+                            el('span', {
+                                text: String(item.qty)
+                            }),
+                            el('button', {
+                                type: 'button',
+                                'aria-label': 'Increase quantity of ' + item.name,
+                                text: '+',
+                                onclick: function() {
+                                    PA.setQty(item.name, item.qty + 1);
+                                    renderCart();
+                                }
+                            })
+                        ])]),
+                        el('td', {
+                            text: PA.money(item.price * item.qty)
+                        }),
+                        el('td', {}, [el('button', {
+                            type: 'button',
+                            'class': 'pa-btn small danger',
+                            text: 'Remove',
+                            onclick: function() {
+                                PA.removeFromCart(item.name);
+                                renderCart();
+                            }
+                        })])
+                    ]));
+                });
+                var table = el('table', {
+                    'class': 'pa-table'
+                }, [
+                    el('thead', {}, [el('tr', {}, ['Item', 'Price', 'Qty', 'Total', ''].map(function(h) {
+                        return el('th', {
+                            text: h
+                        });
+                    }))]),
+                    tbody,
+                    el('tfoot', {}, [el('tr', {
+                        'class': 'grand'
+                    }, [
+                        el('td', {
+                            colspan: '2',
+                            text: 'Total items: ' + items
+                        }),
+                        el('td', {
+                            colspan: '3',
+                            text: 'Grand total: ' + PA.money(PA.cartTotal(cart))
+                        })
+                    ])])
+                ]);
+                box.appendChild(el('div', {
+                    'class': 'pa-table-wrap'
+                }, [table]));
+                box.appendChild(el('div', {
+                    'class': 'pa-actions'
+                }, [
+                    el('a', {
+                        'class': 'pa-btn',
+                        href: 'checkout.html',
+                        text: 'Proceed to Checkout →'
+                    }),
+                    el('a', {
+                        'class': 'pa-btn secondary',
+                        href: 'shop.html',
+                        text: 'Continue shopping'
+                    }),
+                    el('button', {
+                        type: 'button',
+                        'class': 'pa-btn secondary',
+                        text: 'Clear cart',
+                        onclick: function() {
+                            if (window.confirm('Remove everything from your cart?')) {
+                                PA.clearCart();
+                                renderCart();
+                            }
+                        }
+                    })
+                ]));
+            }
+
+            function renderAll() {
+                renderWishlist();
+                renderCart();
+            }
+            renderAll();
+            window.addEventListener('storage', renderAll);
+        })();
+    </script>
+</body>
+
+</html>

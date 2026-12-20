@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | PlantAura – Online Plant Shop</title>
+    <meta name="description" content="Confirm your PlantAura order.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        body {
+            margin: 0;
+            background: #f0f8f5;
+            overflow-x: hidden;
+        }
+        
+        [hidden] {
+            display: none !important;
+        }
+        
+        #thankyou {
+            text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        #thankyou h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        #thankyou p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        #thankyou .team {
+            font-style: italic;
+            color: #388e3c;
+            margin: 20px 0;
+        }
+        
+        .order-id {
+            display: inline-block;
+            background: #e8f5e9;
+            border: 1px dashed #66bb6a;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: #1b5e20;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        /* floating leaves (emoji, no external image needed) */
+        
+        .leaf {
+            position: fixed;
+            top: -40px;
+            font-size: 26px;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatLeaf linear forwards;
+        }
+        
+        @keyframes floatLeaf {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body data-page="cart">
+
+    <div id="site-header"></div>
+
+    <main class="pa-page" style="max-width:800px">
+
+        <!-- Not logged in -->
+        <section class="pa-card" id="needLogin" hidden>
+            <h2>💳 Checkout</h2>
+            <p class="pa-notice">Please log in (or create an account) to place your order.</p>
+            <div class="pa-actions">
+                <a class="pa-btn" id="loginLink" href="login.html">Log in / Register</a>
+                <a class="pa-btn secondary" href="wishlist-cart.html">Back to cart</a>
+            </div>
+        </section>
+
+        <!-- Empty cart -->
+        <section class="pa-card" id="emptyCart" hidden>
+            <h2>💳 Checkout</h2>
+            <p class="pa-empty">Your cart is empty.</p>
+            <div class="pa-actions" style="justify-content:center">
+                <a class="pa-btn" href="shop.html">Go to the shop →</a>
+            </div>
+        </section>
+
+        <!-- Checkout -->
+        <section class="pa-card" id="checkout" hidden>
+            <h2>💳 Checkout</h2>
+            <div id="checkoutContainer"></div>
+            <form id="checkoutForm" style="margin-top:22px" novalidate>
+                <label class="pa-field">Full name on the order
+                    <input type="text" name="fullname" id="fullname" autocomplete="name" required>
+                </label>
+                <label class="pa-field">Phone number
+                    <input type="tel" name="phone" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+                </label>
+                <label class="pa-field">Delivery address
+                    <textarea name="address" rows="4" placeholder="House, road, area, city" autocomplete="street-address" required></textarea>
+                </label>
+                <label class="pa-field">Payment method
+                    <select name="payment" required>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="Bkash">bKash</option>
+                        <option value="Nagad">Nagad</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </label>
+                <p class="pa-msg" id="checkoutMsg" role="alert"></p>
+                <button type="submit" class="pa-btn">Confirm Order</button>
+                <a class="pa-btn secondary" href="wishlist-cart.html">Back to cart</a>
+            </form>
+        </section>
+
+        <!-- Thank you -->
+        <section class="pa-card" id="thankyou" hidden>
+            <h1>🌿 Thank You for Your Order!</h1>
+            <p>Your order number is <span class="order-id" id="orderId"></span></p>
+            <p>Your plants are on their way to bring life and calm to your space.<br>Every leaf carries a piece of our care.</p>
+            <div class="team">— With love, Sabiha, Shamima &amp; Anika 🌸</div>
+            <a class="pa-btn" href="index.html">Return to Nature</a>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/site.js"></script>
+    <script>
+        (function() {
+            var el = PA.el;
+            var user = PA.currentUser();
+            var cart = PA.getCart();
+            var show = function(id) {
+                document.getElementById(id).hidden = false;
+            };
+
+            if (!user) {
+                document.getElementById('loginLink').href = 'login.html?next=checkout.html';
+                show('needLogin');
+                return;
+            }
+            if (!cart.length) {
+                show('emptyCart');
+                return;
+            }
+            show('checkout');
+            document.getElementById('fullname').value = user.username;
+
+            /* ---------- order summary ---------- */
+            var rows = el('tbody');
+            cart.forEach(function(i) {
+                rows.appendChild(el('tr', {}, [
+                    el('td', {
+                        text: i.name
+                    }),
+                    el('td', {
+                        text: PA.money(i.price)
+                    }),
+                    el('td', {
+                        text: String(i.qty)
+                    }),
+                    el('td', {
+                        text: PA.money(i.price * i.qty)
+                    })
+                ]));
+            });
+            document.getElementById('checkoutContainer').appendChild(el('div', {
+                'class': 'pa-table-wrap'
+            }, [el('table', {
+                'class': 'pa-table'
+            }, [
+                el('thead', {}, [el('tr', {}, ['Item', 'Price', 'Qty', 'Total'].map(function(h) {
+                    return el('th', {
+                        text: h
+                    });
+                }))]),
+                rows,
+                el('tfoot', {}, [el('tr', {}, [el('td', {
+                    colspan: '3',
+                    text: 'Grand total'
+                }), el('td', {
+                    text: PA.money(PA.cartTotal(cart))
+                })])])
+            ])]));
+
+            /* ---------- celebration ---------- */
+            function chime() {
+                try {
+                    var Ctx = window.AudioContext || window.webkitAudioContext;
+                    var ctx = new Ctx();
+                    [880, 1318].forEach(function(freq, n) {
+                        var osc = ctx.createOscillator();
+                        var gain = ctx.createGain();
+                        var t = ctx.currentTime + n * 0.18;
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.0001, t);
+                        gain.gain.exponentialRampToValueAtTime(0.15, t + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(t);
+                        osc.stop(t + 1);
+                    });
+                } catch (e) {}
+            }
+
+            function celebrate() {
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduce) return;
+                var leaves = 0;
+                var timer = setInterval(function() {
+                    var leaf = el('div', {
+                        'class': 'leaf',
+                        text: '🍃'
+                    });
+                    leaf.style.left = Math.random() * 100 + 'vw';
+                    leaf.style.animationDuration = 5 + Math.random() * 5 + 's';
+                    document.body.appendChild(leaf);
+                    setTimeout(function() {
+                        leaf.remove();
+                    }, 10500);
+                    if (++leaves >= 12) clearInterval(timer);
+                }, 600);
+                for (var i = 0; i < 120; i++) {
+                    var c = document.createElement('div');
+                    var size = Math.random() * 8 + 5;
+                    var dur = 3000 + Math.random() * 2000;
+                    c.style.cssText = 'position:fixed;top:-20px;border-radius:50%;opacity:.9;z-index:1000;pointer-events:none;' +
+                        'width:' + size + 'px;height:' + size + 'px;left:' + Math.random() * 100 + 'vw;' +
+                        'background:hsl(' + Math.random() * 360 + ',70%,60%)';
+                    document.body.appendChild(c);
+                    if (c.animate) c.animate([{
+                        transform: 'translateY(0)'
+                    }, {
+                        transform: 'translateY(' + (window.innerHeight + 50) + 'px) rotate(' + Math.random() * 360 + 'deg)'
+                    }], {
+                        duration: dur,
+                        easing: 'linear'
+                    });
+                    setTimeout(c.remove.bind(c), dur);
+                }
+            }
+
+            /* ---------- submit ---------- */
+            var form = document.getElementById('checkoutForm');
+            var msg = document.getElementById('checkoutMsg');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                msg.className = 'pa-msg error';
+                var phone = form.phone.value.trim();
+                var address = form.address.value.trim();
+                if (!form.fullname.value.trim() || !address) {
+                    msg.textContent = 'Please fill in your name and delivery address.';
+                    return;
+                }
+                if (!/^[+\d][\d\s\-]{6,}$/.test(phone)) {
+                    msg.textContent = 'Please enter a valid phone number.';
+                    return;
+                }
+                var result = PA.placeOrder({
+                    address: form.fullname.value.trim() + ', ' + address,
+                    phone: phone,
+                    payment: form.payment.value
+                });
+                if (!result.ok) {
+                    msg.textContent = result.error;
+                    return;
+                }
+                document.getElementById('checkout').hidden = true;
+                document.getElementById('orderId').textContent = result.order.id;
+                show('thankyou');
+                window.scrollTo(0, 0);
+                chime();
+                celebrate();
+            });
+        })();
+    </script>
+</body>
+
+</html>

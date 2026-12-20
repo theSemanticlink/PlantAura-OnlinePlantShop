@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tips &amp; Tricks | PlantAura – Online Plant Shop</title>
+    <meta name="description" content="Plant care tips, smart plant tricks, fertilizer advice and gardening hacks from PlantAura.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Global Styles */
+        
+         :root {
+            --primary: #2e7d32;
+            --secondary: #388e3c;
+            --light-bg: #e8f5e9;
+            --page-bg: #f0fdf4;
+            --text: #333;
+            --muted: #555;
+            --note: #777;
+            --card-bg: #fff;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--light-bg);
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: var(--muted);
+        }
+        
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+        /* Video container */
+        
+        .video-container {
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+        
+        video {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: block;
+        }
+        
+        .columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .column {
+            flex: 1 1 350px;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .column h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .tricks h2 {
+            color: var(--secondary);
+        }
+        
+        ul {
+            list-style: disc;
+            padding-left: 1.2rem;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+        
+        ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .note {
+            font-size: 0.95rem;
+            color: var(--note);
+            margin-top: 0.8rem;
+        }
+        
+        footer {
+            background-color: var(--light-bg);
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .column h2 {
+                font-size: 1.4rem;
+            }
+            video {
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="tips">
+
+    <div id="site-header"></div>
+
+    <header>
+        <h1>Tips & Tricks for Thriving Plants 🌿</h1>
+        <p>Smart care and clever hacks to help your green friends flourish</p>
+    </header>
+
+    <main>
+        <!-- Video Section -->
+        <section>
+            <div class="video-container">
+                <video autoplay muted loop playsinline preload="metadata">
+          <source src="videos/tips-1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+                <p class="note">Watch this video for visual guidance on how to keep your plants happy and healthy.</p>
+            </div>
+
+            <!-- Tips & Tricks Columns -->
+            <div class="columns">
+                <article class="column tips">
+                    <h2>🌱 Plant Care Tips</h2>
+                    <ul>
+                        <li><strong>Water Wisely:</strong> Let the topsoil dry before watering again.</li>
+                        <li><strong>Light Match:</strong> Choose plants based on your room’s light level.</li>
+                        <li><strong>Rotate Weekly:</strong> Helps plants grow evenly and stay upright.</li>
+                        <li><strong>Clean Leaves:</strong> Wipe dust to boost photosynthesis.</li>
+                        <li><strong>Use Drainage:</strong> Always use pots with drainage holes.</li>
+                        <li><strong>Group for Humidity:</strong> Place humidity-loving plants together.</li>
+                        <li><strong>Check Soil pH:</strong> Use a simple pH meter to check suitability.</li>
+                        <li><strong>Seasonal Adjustments:</strong> Reduce watering in winter.</li>
+                        <li><strong>Use Rainwater:</strong> Collect rainwater for natural hydration.</li>
+                        <li><strong>Sunburn Alert:</strong> Keep delicate plants away from harsh sun.</li>
+                    </ul>
+                </article>
+
+                <article class="column tricks">
+                    <h2>🪴 Smart Plant Tricks</h2>
+                    <ul>
+                        <li><strong>Banana Peel Boost:</strong> Chop and mix into soil for nutrients.</li>
+                        <li><strong>Ice Cube Watering:</strong> Provides slow-release hydration.</li>
+                        <li><strong>Coffee Grounds:</strong> Nitrogen-rich feeding for soil.</li>
+                        <li><strong>DIY Humidity Tray:</strong> Pebbles + water = tropical vibe.</li>
+                        <li><strong>Eggshell Fertilizer:</strong> Sprinkle for calcium support.</li>
+                        <li><strong>Cinnamon for Cuts:</strong> Prevent fungal infections.</li>
+                        <li><strong>Bottle Greenhouse:</strong> Trap warmth for seedlings.</li>
+                        <li><strong>Tea Water Feed:</strong> Great for acid-loving plants.</li>
+                        <li><strong>Matchstick Magnesium:</strong> Boosts soil magnesium.</li>
+                        <li><strong>Rice Water Boost:</strong> Gentle nutrient feed.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Fertilizer & Gardening Hacks -->
+        <section>
+            <div class="video-container">
+                <h2>🌼 Fertilizer & Gardening Hacks</h2>
+                <video autoplay muted loop playsinline preload="metadata">
+          <source src="videos/tips-2.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+                <p class="note">Explore clever ways to nourish your plants and simplify gardening.</p>
+            </div>
+
+            <div class="columns">
+                <article class="column">
+                    <h2>🌿 Fertilizer Tips</h2>
+                    <ul>
+                        <li><strong>Compost Magic:</strong> Kitchen scraps = nutrient-rich compost.</li>
+                        <li><strong>Liquid Gold:</strong> Dilute compost tea as fertilizer.</li>
+                        <li><strong>Banana Peel Mix:</strong> Blend with water for potassium boost.</li>
+                        <li><strong>Eggshell Tea:</strong> Soak overnight for calcium-rich feed.</li>
+                        <li><strong>Epsom Salt Spray:</strong> Improves nutrient absorption.</li>
+                    </ul>
+                </article>
+
+                <article class="column">
+                    <h2>🧤 Gardening Hacks</h2>
+                    <ul>
+                        <li><strong>DIY Seed Starter:</strong> Use eggshells or citrus halves.</li>
+                        <li><strong>Label with Spoons:</strong> Reuse old spoons as markers.</li>
+                        <li><strong>Natural Pest Control:</strong> Neem or garlic spray works well.</li>
+                        <li><strong>Vertical Garden:</strong> Try hanging racks or pallets.</li>
+                        <li><strong>Mulch with Leaves:</strong> Retain moisture with dry leaves.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/site.js"></script>
+</body>
+
+</html>
